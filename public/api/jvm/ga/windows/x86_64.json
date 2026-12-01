@@ -43567,6 +43567,30 @@
     "version": "27.0.1+0"
   },
   {
+    "checksum": "sha256:e3e9ac4d0f9213ae8b79021063bcfe3111aabf42b94b9a28e836fe75e719fd87",
+    "created_at": "2026-11-18T10:08:11",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "27.0.1.1+4",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip",
+    "vendor": "temurin",
+    "version": "27.0.1.1+4"
+  },
+  {
+    "checksum": "sha256:422b8f88a4bcb3a174fe5b4ff755c0532b26d98d11f2f67cb6349359880ca7a7",
+    "created_at": "2026-11-18T10:08:11",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jre",
+    "java_version": "27.0.1.1+4",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jre_x64_windows_hotspot_27.0.1.1_4.zip",
+    "vendor": "temurin",
+    "version": "27.0.1.1+4"
+  },
+  {
     "checksum": "sha256:3df3ebee978f5c9e9b4e34a74ce8d4b0c8f5bb7dfa83f2b315129c1eee6b70c4",
     "created_at": "2021-08-04T19:09:54",
     "features": [],
@@ -60583,6 +60607,20 @@
     "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-extended-8.30.29_jdk8u502-ga/Alibaba_Dragonwell_Extended_8.30.29_x64_windows.zip",
     "vendor": "dragonwell",
     "version": "8.30.29"
+  },
+  {
+    "checksum": "sha256:8bb8094827dc72ec7d1e8bdd8917a65e0a46601f3d7913cd7cb6f1eff5982330",
+    "created_at": "2026-12-01T10:24:41.661367",
+    "features": [
+      "extended"
+    ],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "8.31.30",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-extended-8.31.30_jdk8u514-ga/Alibaba_Dragonwell_Extended_8.31.30_x64_windows.zip",
+    "vendor": "dragonwell",
+    "version": "8.31.30"
   },
   {
     "checksum": "sha256:22e523e1be2dafc6e1dc47835800a629991beed45805c1b82fb37524fc6069d1",
