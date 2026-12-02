@@ -93700,6 +93700,35 @@
     "version": "11.0.32.29.9"
   },
   {
+    "checksum": "sha256:9681f2e1c20946d52c4cfb3ad8e98b1a3ae5e671c3d88e112b4a7ba026ba4402",
+    "created_at": "2026-12-02T17:16:54.552974",
+    "features": [
+      "musl",
+      "extended"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "11.0.33.1.30.1",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-extended-11.0.33.1.30%2B1_jdk-11.0.33.1-ga/Alibaba_Dragonwell_Extended_11.0.33.1.30.1_x64_alpine-linux.tar.gz",
+    "vendor": "dragonwell",
+    "version": "11.0.33.1.30.1"
+  },
+  {
+    "checksum": "sha256:59ac586f51fa68edfbe9fad34a9622a9355b50d1ff065d24679bccd06ffff0d9",
+    "created_at": "2026-12-02T17:16:54.552974",
+    "features": [
+      "extended"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "11.0.33.1.30.1",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-extended-11.0.33.1.30%2B1_jdk-11.0.33.1-ga/Alibaba_Dragonwell_Extended_11.0.33.1.30.1_x64_linux.tar.gz",
+    "vendor": "dragonwell",
+    "version": "11.0.33.1.30.1"
+  },
+  {
     "checksum": "sha256:44ca11f491873863e43bb6e476df7fd8fa453c563a932cf488b9d00ab7ef68c9",
     "created_at": "2025-03-28T22:04:35.425188",
     "features": [
@@ -94140,6 +94169,32 @@
     "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.32.28_jdk-11.0.32-ga/Alibaba_Dragonwell_Standard_11.0.32.28.9_x64_linux.tar.gz",
     "vendor": "dragonwell",
     "version": "11.0.32.28.9"
+  },
+  {
+    "checksum": "sha256:81342d20db8a18575088131a8ddb26c436705f54b56b562827958906d9808758",
+    "created_at": "2026-12-02T17:16:54.552974",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "11.0.33.1.29.1",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.33.1.29%2B1_jdk-11.0.33.1-ga/Alibaba_Dragonwell_Standard_11.0.33.1.29.1_x64_alpine-linux.tar.gz",
+    "vendor": "dragonwell",
+    "version": "11.0.33.1.29.1"
+  },
+  {
+    "checksum": "sha256:85b7e3fe3cbd09f20162d9676e7c62849832cdec92fcb9204ee53528fc759f8d",
+    "created_at": "2026-12-02T17:16:54.552974",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "11.0.33.1.29.1",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/dragonwell-project/dragonwell11/releases/download/dragonwell-standard-11.0.33.1.29%2B1_jdk-11.0.33.1-ga/Alibaba_Dragonwell_Standard_11.0.33.1.29.1_x64_linux.tar.gz",
+    "vendor": "dragonwell",
+    "version": "11.0.33.1.29.1"
   },
   {
     "checksum": null,
@@ -96253,6 +96308,18 @@
     "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.30.29_jdk8u502-ga/Alibaba_Dragonwell_Standard_8.30.29_x64_linux.tar.gz",
     "vendor": "dragonwell",
     "version": "8.30.29"
+  },
+  {
+    "checksum": "sha256:b0adf54caf49189d63b4bcec1094443fddac802a81d9a01216d76de600c9ea90",
+    "created_at": "2026-12-02T17:16:54.552974",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "8.31.30",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/dragonwell-project/dragonwell8/releases/download/dragonwell-standard-8.31.30_jdk8u514-ga/Alibaba_Dragonwell_Standard_8.31.30_x64_linux.tar.gz",
+    "vendor": "dragonwell",
+    "version": "8.31.30"
   },
   {
     "checksum": null,
