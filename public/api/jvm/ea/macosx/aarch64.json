@@ -5992,14 +5992,26 @@
     "version": "28.0.0-ea+26"
   },
   {
-    "checksum": "sha256:d061206398596fe35e1925d5ed60dc59da40b4a07fdb7f44a0ec1bef80e35c28",
-    "created_at": "2026-12-01T10:24:35.137463",
+    "checksum": "sha256:3374996ff9bf1d239b806e4c4ffd7a1b6806b1aeaeb5428b556d5691911a5bc1",
+    "created_at": "2026-12-05T03:20:45.530784",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0-ea+27",
+    "jvm_impl": "hotspot",
+    "url": "https://download.java.net/java/early_access/jdk28/27/GPL/openjdk-28-ea+27_macos-aarch64_bin.tar.gz",
+    "vendor": "openjdk",
+    "version": "28.0.0-ea+27"
+  },
+  {
+    "checksum": "sha256:3374996ff9bf1d239b806e4c4ffd7a1b6806b1aeaeb5428b556d5691911a5bc1",
+    "created_at": "2026-12-05T03:20:45.530784",
     "features": [],
     "file_type": "tar.gz",
     "image_type": "jdk",
     "java_version": "28.0.0-ea",
     "jvm_impl": "hotspot",
-    "url": "https://download.java.net/java/early_access/jdk28/26/GPL/openjdk-28-ea+26_macos-aarch64_bin.tar.gz",
+    "url": "https://download.java.net/java/early_access/jdk28/27/GPL/openjdk-28-ea+27_macos-aarch64_bin.tar.gz",
     "vendor": "openjdk",
     "version": "28.0.0-ea"
   },
@@ -25118,6 +25130,30 @@
     "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B25/sapmachine-jre-28-ea.25_macos-aarch64_bin.tar.gz",
     "vendor": "sapmachine",
     "version": "28.0.0-ea.25"
+  },
+  {
+    "checksum": "sha256:0dd1bd574776f411daa0e6ebe2d97324dea43a26843e76ac75bc471fed4cd747",
+    "created_at": "2026-12-05T03:20:34.872461",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0-ea.26",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B26/sapmachine-jdk-28-ea.26_macos-aarch64_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "28.0.0-ea.26"
+  },
+  {
+    "checksum": "sha256:62a095543e19d4401b8b4802a06c2428abfd6ddaa3fdf8228c43738983317c24",
+    "created_at": "2026-12-05T03:20:34.872461",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "28.0.0-ea.26",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B26/sapmachine-jre-28-ea.26_macos-aarch64_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "28.0.0-ea.26"
   },
   {
     "checksum": "sha256:c92a3f419fd408f7c2dee0219dee06ef831d2215062359206dafacdba91c52c7",
