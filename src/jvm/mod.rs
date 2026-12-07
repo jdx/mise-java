@@ -147,7 +147,7 @@ mod tests {
                 "2024-01-15T10:30:00Z"
                     .parse::<Timestamp>()
                     .unwrap()
-                    .to_zoned(TimeZone::UTC)
+                    .to_zoned_datetime(TimeZone::UTC)
                     .datetime(),
             ),
             features: Some(vec!["feature1".to_string(), "feature2".to_string()]),

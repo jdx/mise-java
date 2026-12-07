@@ -100,7 +100,9 @@ fn display_github_rate_limit(resp: &Response) {
             {
                 warn!(
                     "GitHub rate limit exceeded. Resets at {}",
-                    reset.to_zoned(TimeZone::system()).strftime("%Y-%m-%d %H:%M:%S")
+                    reset
+                        .to_zoned_datetime(TimeZone::system())
+                        .strftime("%Y-%m-%d %H:%M:%S")
                 );
             }
         }

@@ -31,11 +31,10 @@ env_logger = "0.11"
 eyre = "0.6"
 indoc = "2"
 itertools = "0.15"
-# postgres only supports jiff = "0.2"
-jiff = { version = "0.2", features = ["serde"] }
+jiff = { version = "1.1", features = ["serde"] }
 log = "0.4"
 openssl = "0.10"
-postgres = { version = "0.19", features = ["with-jiff-0_2"] }
+postgres = { version = "0.19", features = ["with-jiff-1"] }
 postgres-openssl = "0.5"
 r2d2 = "0.8"
 r2d2_postgres = "0.18"
