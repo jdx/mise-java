@@ -88,7 +88,7 @@ fn normalize_features(binary: Binary) -> Option<Vec<String>> {
 /// malformed, in which case the database falls back to the crawl time.
 fn parse_release_timestamp(timestamp: Option<&str>) -> Option<DateTime> {
     let ts = timestamp?.parse::<Timestamp>().ok()?;
-    Some(ts.to_zoned(TimeZone::UTC).datetime())
+    Some(ts.to_zoned_datetime(TimeZone::UTC).datetime())
 }
 
 fn map_release(release: &Release) -> Vec<JvmData> {
