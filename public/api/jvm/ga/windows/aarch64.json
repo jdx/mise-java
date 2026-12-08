@@ -3960,6 +3960,30 @@
     "version": "25.0.5.1-b635.102"
   },
   {
+    "checksum": "sha512:35f23782660765c87c416330cbb39c89096ca72a9a880d8c3a99f06c09643490a1a16a5c552f4d311ccb24294a02b5294b5e8e47b19e0c611111810cf552d5ee",
+    "created_at": "2026-12-07T03:01:45.68196",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "25.0.5.1-b635.117",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbr-25.0.5.1-windows-aarch64-b635.117.tar.gz",
+    "vendor": "jetbrains",
+    "version": "25.0.5.1-b635.117"
+  },
+  {
+    "checksum": "sha512:fd06b3b403632842a3efd20a6f1b883cf45ba1fabd4ebc67ded698749adbc0bd42b9b06d0e72e69eacc977f83dd7cba371643bac607a166d3c1f98303bd5d22c",
+    "created_at": "2026-12-07T03:01:45.68196",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jre",
+    "java_version": "25.0.5.1-b635.117",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbr-25.0.5.1-windows-aarch64-b635.117.zip",
+    "vendor": "jetbrains",
+    "version": "25.0.5.1-b635.117"
+  },
+  {
     "checksum": "sha512:e14324b1b3ee5c2daca5e339aa6cd1677597835ec02963389406f307461e42ee6b0fcced3da325ab81f3041c0aa8837e77960732537f240f23b575c8f6d1044e",
     "created_at": "2025-03-28T22:04:32.259007",
     "features": [
@@ -7474,6 +7498,34 @@
     "version": "25.0.5.1-b635.102"
   },
   {
+    "checksum": "sha512:66669531adda4796e62874ba063ad6757cad15728f3baeca548e76e37d8de97437838818d81dda6d6f691327958148153df9a7ad8b1ff85140128fa26c39dc6c",
+    "created_at": "2026-12-07T03:01:45.68196",
+    "features": [
+      "jcef"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "25.0.5.1-b635.117",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbr_jcef-25.0.5.1-windows-aarch64-b635.117.tar.gz",
+    "vendor": "jetbrains",
+    "version": "25.0.5.1-b635.117"
+  },
+  {
+    "checksum": "sha512:1ef89260d53a849ba627cc0b3f7c62b63cd86290d40d7fde6e4ff2100e944615fe9c1601093c190223dd3fcc021ebafb7dd720ac0f2cb31c1736a16857bcdfaf",
+    "created_at": "2026-12-07T03:01:45.68196",
+    "features": [
+      "jcef"
+    ],
+    "file_type": "zip",
+    "image_type": "jre",
+    "java_version": "25.0.5.1-b635.117",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbr_jcef-25.0.5.1-windows-aarch64-b635.117.zip",
+    "vendor": "jetbrains",
+    "version": "25.0.5.1-b635.117"
+  },
+  {
     "checksum": "sha512:cde3ef99e077497862a34411b61481a65e7405e8f2cd7b922b1effd4915214f844d813dded5c5fff0ebe86bb0b52a5463a34d813f58e4dc989691a09feed98ec",
     "created_at": "2025-03-28T22:04:32.259007",
     "features": [],
@@ -10604,6 +10656,30 @@
     "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-25.0.5.1-windows-aarch64-b635.102.zip",
     "vendor": "jetbrains",
     "version": "25.0.5.1-b635.102"
+  },
+  {
+    "checksum": "sha512:4377bb0f2b45f2826f176b57371730c0792c809b5f9a0cc61d2f4e15fe160f50a9ae5dfda4c495aec13723194ccd0207d75b216cd941b9128b8b9d646c0eb089",
+    "created_at": "2026-12-07T03:01:45.68196",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "25.0.5.1-b635.117",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-25.0.5.1-windows-aarch64-b635.117.tar.gz",
+    "vendor": "jetbrains",
+    "version": "25.0.5.1-b635.117"
+  },
+  {
+    "checksum": "sha512:cfb8513ac4b683d499c60cc4564d4620d5a7552390e4662789ad9fe050c63ed8f6cb69c2f9f12c97bca618234731eece7d2a26abf8bbd9c8f86239f234852963",
+    "created_at": "2026-12-07T03:01:45.68196",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "25.0.5.1-b635.117",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-25.0.5.1-windows-aarch64-b635.117.zip",
+    "vendor": "jetbrains",
+    "version": "25.0.5.1-b635.117"
   },
   {
     "checksum": "sha512:00e5148d2e9c2633723e3ce8607f22b97444445d67d4ba4609de8aeae0b5bfbeb7dddbdaba05be8f94d095e2bc334f8e5d4c432befea43679b69b96857a618de",
@@ -14146,6 +14222,34 @@
     "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk_jcef-25.0.5.1-windows-aarch64-b635.102.zip",
     "vendor": "jetbrains",
     "version": "25.0.5.1-b635.102"
+  },
+  {
+    "checksum": "sha512:627076029007757206b923f72a6e0f5981b6a68ecd53d3b9c33b914a049b0f38257bc14ab58d60935d29f0baca0768385a0d3153f715fa03e489a5ab3b425d05",
+    "created_at": "2026-12-07T03:01:45.68196",
+    "features": [
+      "jcef"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "25.0.5.1-b635.117",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk_jcef-25.0.5.1-windows-aarch64-b635.117.tar.gz",
+    "vendor": "jetbrains",
+    "version": "25.0.5.1-b635.117"
+  },
+  {
+    "checksum": "sha512:881a3b429d694a87c0536663f0d9911962d4b7b7c1de6fe4abeeae63c12ff0bb6b2509775ab6b6fe5e5b4463b3d4bbcd877cba3db71747c4bf647ca5f2755911",
+    "created_at": "2026-12-07T03:01:45.68196",
+    "features": [
+      "jcef"
+    ],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "25.0.5.1-b635.117",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk_jcef-25.0.5.1-windows-aarch64-b635.117.zip",
+    "vendor": "jetbrains",
+    "version": "25.0.5.1-b635.117"
   },
   {
     "checksum": "sha256:64aa9256770b82af24d21b03ade851e0d8ea3cbd82d6c4268272da82566be860",

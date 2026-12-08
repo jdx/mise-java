@@ -4340,6 +4340,20 @@
     "version": "28.0.59.0"
   },
   {
+    "checksum": "sha256:f6c59604b00d000e5cdd93920d69cf4f52518f34969eec4c38fd0b6a7b27c063",
+    "created_at": "2026-12-06T02:57:01.945517",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0",
+    "jvm_impl": "hotspot",
+    "url": "https://cdn.azul.com/zulu/bin/zulu28.0.61-beta-jdk28.0.0-beta.26-linux_musl_x64.tar.gz",
+    "vendor": "zulu",
+    "version": "28.0.61.0"
+  },
+  {
     "checksum": "md5:ea4a159132e6312c020dd7f6fb4642d8",
     "created_at": "2025-03-28T22:02:59.599901",
     "features": [
@@ -12824,6 +12838,34 @@
     "version": "21.0.14-ea.4"
   },
   {
+    "checksum": "sha256:24cb8c7e6310aa4d33b9118400aba2418eef3c1fb9e880a49638ca9dca456838",
+    "created_at": "2026-12-08T07:27:15.698386",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "21.0.14-ea.5",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-21.0.14%2B5/sapmachine-jdk-21.0.14-ea.5_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "21.0.14-ea.5"
+  },
+  {
+    "checksum": "sha256:7aaaeea2c9326ed95885973f79cd2dacb31012c0acf2ff85abdfbeba8f27f666",
+    "created_at": "2026-12-08T07:27:15.698386",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "21.0.14-ea.5",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-21.0.14%2B5/sapmachine-jre-21.0.14-ea.5_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "21.0.14-ea.5"
+  },
+  {
     "checksum": "sha256:557e493e55f57814b46014c3978b650e7ff9de8c45bf856df0d92ebc27f50646",
     "created_at": "2025-03-28T22:04:28.081056",
     "features": [
@@ -19824,6 +19866,34 @@
     "version": "25.0.6-ea.4"
   },
   {
+    "checksum": "sha256:469b27ae02eb650bf74affea342cce7e659e1257d69b39e973bb4da43f865949",
+    "created_at": "2026-12-08T07:27:15.698386",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "25.0.6-ea.5",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-25.0.6%2B5/sapmachine-jdk-25.0.6-ea.5_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "25.0.6-ea.5"
+  },
+  {
+    "checksum": "sha256:1b17227227b10553dbdce4b520ed4ca3d0ed3154ea6ec88c4ac4f39dd8d19632",
+    "created_at": "2026-12-08T07:27:15.698386",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "25.0.6-ea.5",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-25.0.6%2B5/sapmachine-jre-25.0.6-ea.5_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "25.0.6-ea.5"
+  },
+  {
     "checksum": "sha256:b1d4932a8008976feb8daaf353934d3f79dd3e39e4e9d3ccea37d2a903f75eb2",
     "created_at": "2025-06-13T22:04:28.638817",
     "features": [
@@ -22538,6 +22608,34 @@
     "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B26/sapmachine-jre-28-ea.26_linux-x64-musl_bin.tar.gz",
     "vendor": "sapmachine",
     "version": "28.0.0-ea.26"
+  },
+  {
+    "checksum": "sha256:35dd3d7b8a331a7d6ea5537caa00afa37199c491496b33a6f67d7c67cfb21daa",
+    "created_at": "2026-12-08T07:27:15.698386",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0-ea.27",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B27/sapmachine-jdk-28-ea.27_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "28.0.0-ea.27"
+  },
+  {
+    "checksum": "sha256:996f0ed5a1f0e2aed51c17aa09d9e2253ad1e2c248c52244f2d21db0df6a740b",
+    "created_at": "2026-12-08T07:27:15.698386",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "28.0.0-ea.27",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B27/sapmachine-jre-28-ea.27_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "28.0.0-ea.27"
   },
   {
     "checksum": "sha256:a3ab64a442319650e04df09236f336173419571f7580d16ae75cdac622a63b90",
