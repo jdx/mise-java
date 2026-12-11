@@ -6004,14 +6004,26 @@
     "version": "28.0.0-ea+27"
   },
   {
-    "checksum": "sha256:2005a92b1366dcccd9eca11a37a00b620aca60f64e52bb3a97421ed145829109",
-    "created_at": "2026-12-05T03:20:45.530784",
+    "checksum": "sha256:7d7bac0f72727ded09039184d3947c6300d7f8a3cc2b03341d53cd91e9ca6700",
+    "created_at": "2026-12-11T11:24:56.692611",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "28.0.0-ea+28",
+    "jvm_impl": "hotspot",
+    "url": "https://download.java.net/java/early_access/jdk28/28/GPL/openjdk-28-ea+28_windows-x64_bin.zip",
+    "vendor": "openjdk",
+    "version": "28.0.0-ea+28"
+  },
+  {
+    "checksum": "sha256:7d7bac0f72727ded09039184d3947c6300d7f8a3cc2b03341d53cd91e9ca6700",
+    "created_at": "2026-12-11T11:24:56.692611",
     "features": [],
     "file_type": "zip",
     "image_type": "jdk",
     "java_version": "28.0.0-ea",
     "jvm_impl": "hotspot",
-    "url": "https://download.java.net/java/early_access/jdk28/27/GPL/openjdk-28-ea+27_windows-x64_bin.zip",
+    "url": "https://download.java.net/java/early_access/jdk28/28/GPL/openjdk-28-ea+28_windows-x64_bin.zip",
     "vendor": "openjdk",
     "version": "28.0.0-ea"
   },
@@ -30578,6 +30590,30 @@
     "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-25.0.6%2B5/sapmachine-jre-25.0.6-ea.5_windows-x64_bin.zip",
     "vendor": "sapmachine",
     "version": "25.0.6-ea.5"
+  },
+  {
+    "checksum": "sha256:52993740c3835399a9cbc43aa64f952b2bab72ba56284e427afa4548d8c517f3",
+    "created_at": "2026-12-11T11:24:43.21714",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "25.0.6-ea.6",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-25.0.6%2B6/sapmachine-jdk-25.0.6-ea.6_windows-x64_bin.zip",
+    "vendor": "sapmachine",
+    "version": "25.0.6-ea.6"
+  },
+  {
+    "checksum": "sha256:7c6e7e60ea0b2a49a7a2870b150b346333d0bcef519cc4961696ce178e841209",
+    "created_at": "2026-12-11T11:24:43.21714",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jre",
+    "java_version": "25.0.6-ea.6",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-25.0.6%2B6/sapmachine-jre-25.0.6-ea.6_windows-x64_bin.zip",
+    "vendor": "sapmachine",
+    "version": "25.0.6-ea.6"
   },
   {
     "checksum": "sha256:59445a05d134f1bb9add98e67f4a6027b2cd1c497fbfbfd3c2b5d3412ba3f23c",
