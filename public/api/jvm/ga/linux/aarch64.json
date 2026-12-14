@@ -2880,6 +2880,32 @@
     "version": "21.0.11-b1163.125"
   },
   {
+    "checksum": "sha512:3b60e4eb6f15fd5eda25b2a3124dc2ebad3e4527e76a1c58bace7ef5e51b8527c5c000ca7832bdba219a9b53646c106b5f27a9258078c264a73f86e0e88a7cae",
+    "created_at": "2026-12-14T09:51:41.540336",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "21.0.13.1-b1163.136",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbr-21.0.13.1-linux-aarch64-b1163.136.tar.gz",
+    "vendor": "jetbrains",
+    "version": "21.0.13.1-b1163.136"
+  },
+  {
+    "checksum": "sha512:c78d579d6cd9971236427cdd14c06d020dfbb6e9a2ba70f9d10469b011fa166b25589b7a61b6ebce1f37e945ba22bb0abaa2d33529e1c71771df946dbf593c4b",
+    "created_at": "2026-12-14T09:51:41.540336",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "21.0.13.1-b1163.136",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbr-21.0.13.1-linux-musl-aarch64-b1163.136.tar.gz",
+    "vendor": "jetbrains",
+    "version": "21.0.13.1-b1163.136"
+  },
+  {
     "checksum": "sha512:1b023615106320def74325729ea9603cf618299b96d53a2f24ae40fe4bcbc1e880dd573167d81d612b1247aeac5d3fc7f1135c55d6394645f4d8b2f38741a411",
     "created_at": "2025-03-28T22:04:32.259007",
     "features": [],
@@ -6774,6 +6800,20 @@
     "version": "21.0.11-b1163.125"
   },
   {
+    "checksum": "sha512:53e1f877ee1d71dba83172b564f10568c0986485c19bea6c09eb209bce13ad2b3f015663e9a3ffb4c65d77f252bf6da11196f09d6903f367c1815c8c889cdb22",
+    "created_at": "2026-12-14T09:51:41.540336",
+    "features": [
+      "jcef"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "21.0.13.1-b1163.136",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbr_jcef-21.0.13.1-linux-aarch64-b1163.136.tar.gz",
+    "vendor": "jetbrains",
+    "version": "21.0.13.1-b1163.136"
+  },
+  {
     "checksum": "sha512:83a25571314625c5b21357ccdfede5a938bcc884e2e8079170884c4efac01d8e9fdb4c4d693afa582876f0ed226e87aabc100d33d956696ab0b9dd827b93312c",
     "created_at": "2025-03-28T22:04:32.259007",
     "features": [
@@ -8288,6 +8328,18 @@
     "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbr_lb-21.0.11-linux-aarch64-b1163.125.tar.gz",
     "vendor": "jetbrains",
     "version": "21.0.11-b1163.125"
+  },
+  {
+    "checksum": "sha512:921a8070c18d9a101dd8f1b4bc150374d2d7ea2f4c726ad90e8f7d74102198b2ebb919c94431459a63eabb124270efd415945923cfbcfe89e2e540393778cfc9",
+    "created_at": "2026-12-14T09:51:41.540336",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "21.0.13.1-b1163.136",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbr_lb-21.0.13.1-linux-aarch64-b1163.136.tar.gz",
+    "vendor": "jetbrains",
+    "version": "21.0.13.1-b1163.136"
   },
   {
     "checksum": "sha512:b1428d0ff1228adc80b08487907960c6e0bc6af8aa778359dba09b23bf017a1b46335c5ffa693111c1f648f9df1f1214a8738b8742d90935c77b2d07ed7e1bf4",
@@ -11108,6 +11160,32 @@
     "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-21.0.11-linux-musl-aarch64-b1163.125.tar.gz",
     "vendor": "jetbrains",
     "version": "21.0.11-b1163.125"
+  },
+  {
+    "checksum": "sha512:1d642ddd5325d6d92b02e5c5d07b39a2b351087b2930de581f6be274b8aa428b0082e3a99f4a986f54f5d0725a457c487cc24c360ce691c6437bc9809672757d",
+    "created_at": "2026-12-14T09:51:41.540336",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "21.0.13.1-b1163.136",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-21.0.13.1-linux-aarch64-b1163.136.tar.gz",
+    "vendor": "jetbrains",
+    "version": "21.0.13.1-b1163.136"
+  },
+  {
+    "checksum": "sha512:d91323c4c98bc8d512a4dc2c082a6890c3d976e2a4096756a5cc1a616377693ad5bf51c65970d604574c9645950b7c3939faf372d167d4a6f9afe5a97c011555",
+    "created_at": "2026-12-14T09:51:41.540336",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "21.0.13.1-b1163.136",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-21.0.13.1-linux-musl-aarch64-b1163.136.tar.gz",
+    "vendor": "jetbrains",
+    "version": "21.0.13.1-b1163.136"
   },
   {
     "checksum": "sha512:87b450422d16241e9521a1c721141b996891c3426d1f09312827d0760fefca8aa5af149bf80d5ccacbe9d334aaa73018717d0e785fea1b03dfae634291532139",
@@ -15004,6 +15082,20 @@
     "version": "21.0.11-b1163.125"
   },
   {
+    "checksum": "sha512:fbfbb7f71abd2afae2d7fa3d053389658a304c6da5bee8e0595eafbd66180e73521938bd31ff4582fb61b827b8a712e3b34ba28e249ffd5f9e51e82c1c52bda2",
+    "created_at": "2026-12-14T09:51:41.540336",
+    "features": [
+      "jcef"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "21.0.13.1-b1163.136",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk_jcef-21.0.13.1-linux-aarch64-b1163.136.tar.gz",
+    "vendor": "jetbrains",
+    "version": "21.0.13.1-b1163.136"
+  },
+  {
     "checksum": "sha512:bcb96aecf0e255d60e274beedbd31130db02a1067c090832367c567fe1ecdf1e5da50455508fda903754929dfab16226233a917bfa78dff2b86ac71489bfc46d",
     "created_at": "2025-03-28T22:04:32.259007",
     "features": [
@@ -16518,6 +16610,18 @@
     "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk_lb-21.0.11-linux-aarch64-b1163.125.tar.gz",
     "vendor": "jetbrains",
     "version": "21.0.11-b1163.125"
+  },
+  {
+    "checksum": "sha512:372bc6328c046d47208c5acc974c441dc3f2d82f20fb8f195d8af0f983b9ec7eaff5cac84ab52408f23d936a7e3cf3a24e6cec5a86d4d4edf7617f793fd48ddc",
+    "created_at": "2026-12-14T09:51:41.540336",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "21.0.13.1-b1163.136",
+    "jvm_impl": "hotspot",
+    "url": "https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk_lb-21.0.13.1-linux-aarch64-b1163.136.tar.gz",
+    "vendor": "jetbrains",
+    "version": "21.0.13.1-b1163.136"
   },
   {
     "checksum": "sha512:69e3df39553d6db47531b9f0097a75d9d62a9cc48e90293822c0ad88c6d4ac4a0977eaefa8c6c407170c90d0c6dc41189c635307c9b05c265a5fc645d6cc6ea6",
