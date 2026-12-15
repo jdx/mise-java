@@ -57398,6 +57398,58 @@
     "version": "28.0.0-ea.27"
   },
   {
+    "checksum": "sha256:005107b7ca1f770d3d853c158cbb8621d913f0b10113e249029bea637194939f",
+    "created_at": "2026-12-15T15:58:12.019884",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0-ea.28",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B28/sapmachine-jdk-28-ea.28_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "28.0.0-ea.28"
+  },
+  {
+    "checksum": "sha256:972a7012584ef8530bd34bca721db44e32f85dde2862554bce3ad53ec2b50138",
+    "created_at": "2026-12-15T15:58:12.019884",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0-ea.28",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B28/sapmachine-jdk-28-ea.28_linux-x64_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "28.0.0-ea.28"
+  },
+  {
+    "checksum": "sha256:474ac54de2259f1608cc9eea2c3a21a812812f864014a2d04ee3344ca4bf0d7d",
+    "created_at": "2026-12-15T15:58:12.019884",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "28.0.0-ea.28",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B28/sapmachine-jre-28-ea.28_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "28.0.0-ea.28"
+  },
+  {
+    "checksum": "sha256:22982332cf59b01a5d8d41d21b874737fad58d6b445fa8c2def36da354ba4305",
+    "created_at": "2026-12-15T15:58:12.019884",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "28.0.0-ea.28",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-28%2B28/sapmachine-jre-28-ea.28_linux-x64_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "28.0.0-ea.28"
+  },
+  {
     "checksum": "sha256:a3ab64a442319650e04df09236f336173419571f7580d16ae75cdac622a63b90",
     "created_at": "2026-06-25T22:37:28.345423",
     "features": [
@@ -57812,6 +57864,58 @@
     "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-29%2B1/sapmachine-jre-29-ea.1_linux-x64_bin.tar.gz",
     "vendor": "sapmachine",
     "version": "29.0.0-ea.1"
+  },
+  {
+    "checksum": "sha256:209e2aaa77141756ffb294a3b1642a24de883e79a90f4084691454a2cf3ae93f",
+    "created_at": "2026-12-15T15:58:12.019884",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "29.0.0-ea.2",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-29%2B2/sapmachine-jdk-29-ea.2_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "29.0.0-ea.2"
+  },
+  {
+    "checksum": "sha256:6211551207fe9380ccd82f6bb12b032d515a8428105f4834aa16a235092498cb",
+    "created_at": "2026-12-15T15:58:12.019884",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "29.0.0-ea.2",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-29%2B2/sapmachine-jdk-29-ea.2_linux-x64_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "29.0.0-ea.2"
+  },
+  {
+    "checksum": "sha256:3bb6354ce6bdf698a89f7909b56da514651404e385a83076ceff111e32e867f1",
+    "created_at": "2026-12-15T15:58:12.019884",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "29.0.0-ea.2",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-29%2B2/sapmachine-jre-29-ea.2_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "29.0.0-ea.2"
+  },
+  {
+    "checksum": "sha256:3445bf289fbc8354eaa79902463e2a1ebcbc6bbaa26d0e2c036d6966c0b6e38e",
+    "created_at": "2026-12-15T15:58:12.019884",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "29.0.0-ea.2",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-29%2B2/sapmachine-jre-29-ea.2_linux-x64_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "29.0.0-ea.2"
   },
   {
     "checksum": null,
