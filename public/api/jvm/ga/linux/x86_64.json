@@ -99542,6 +99542,30 @@
     "version": "11.0.33.0"
   },
   {
+    "checksum": "sha256:a8c6b302a61af4419d4ccc4146c4b38155e173dc4c335b351cd4877e5c2f0997",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "11.0.33.10",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.10/ibm-semeru-open-jdk_x64_linux_11.0.33.10.tar.gz",
+    "vendor": "semeru",
+    "version": "11.0.33.10"
+  },
+  {
+    "checksum": "sha256:8d19026e3697fa1478bfeac3ba1a729728696ecc6df358d2e457412542133645",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "11.0.33.10",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.10/ibm-semeru-open-jre_x64_linux_11.0.33.10.tar.gz",
+    "vendor": "semeru",
+    "version": "11.0.33.10"
+  },
+  {
     "checksum": "sha256:1349eb9a1d9af491a1984d66a80126730357c4a5c4fcbe7112a2c832f6c0886e",
     "created_at": "2025-03-28T22:04:27.453987",
     "features": [],
@@ -100020,6 +100044,30 @@
     "url": "https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-open-jre_x64_linux_17.0.21.0.tar.gz",
     "vendor": "semeru",
     "version": "17.0.21.0"
+  },
+  {
+    "checksum": "sha256:c167fed5ae7b3c1011a73e394d0c83f2148df3237d550d48f43ef2e767bc5714",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "17.0.21.10",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.10/ibm-semeru-open-jdk_x64_linux_17.0.21.10.tar.gz",
+    "vendor": "semeru",
+    "version": "17.0.21.10"
+  },
+  {
+    "checksum": "sha256:2e3a70800989d92eacf9c7a939bcbe9a6ec96ee834e3662af0e345d5baae38ea",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "17.0.21.10",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.10/ibm-semeru-open-jre_x64_linux_17.0.21.10.tar.gz",
+    "vendor": "semeru",
+    "version": "17.0.21.10"
   },
   {
     "checksum": "sha256:7dca04533d539675cc22d60d567b660bbf9a5a8c6ce832a189caea753590bbdd",
@@ -100596,6 +100644,30 @@
     "url": "https://github.com/ibmruntimes/semeru21-binaries/releases/download/jdk-21.0.13.0/ibm-semeru-open-jre_x64_linux_21.0.13.0.tar.gz",
     "vendor": "semeru",
     "version": "21.0.13.0"
+  },
+  {
+    "checksum": "sha256:3ddc6fb3f84b55d904bbb05900f264482d3a99d2c33dcdbb9bf3fc548b85a558",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "21.0.13.10",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru21-binaries/releases/download/jdk-21.0.13.10/ibm-semeru-open-jdk_x64_linux_21.0.13.10.tar.gz",
+    "vendor": "semeru",
+    "version": "21.0.13.10"
+  },
+  {
+    "checksum": "sha256:955d3764cc4803a4aabaa0ddc98675fe107567d293c20b8a6060375768cc8983",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "21.0.13.10",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru21-binaries/releases/download/jdk-21.0.13.10/ibm-semeru-open-jre_x64_linux_21.0.13.10.tar.gz",
+    "vendor": "semeru",
+    "version": "21.0.13.10"
   },
   {
     "checksum": "sha256:7a7a186a7a48537519917331ec91d9180b961dcc7ea0f627a23fa369edab6f16",
@@ -101246,6 +101318,30 @@
     "version": "25.0.5.0"
   },
   {
+    "checksum": "sha256:01f6e6f694d6c24e3f10680dea6b4e640519a4a7fe3a44b5b327346ba0a16c4a",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "25.0.5.10",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru25-binaries/releases/download/jdk-25.0.5.10/ibm-semeru-open-jdk_x64_linux_25.0.5.10.tar.gz",
+    "vendor": "semeru",
+    "version": "25.0.5.10"
+  },
+  {
+    "checksum": "sha256:5c06c072ca8cdc48b85e16b65a10a9e33c2ab4a1769b1c63e9cfa9e11bee49e4",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "25.0.5.10",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru25-binaries/releases/download/jdk-25.0.5.10/ibm-semeru-open-jre_x64_linux_25.0.5.10.tar.gz",
+    "vendor": "semeru",
+    "version": "25.0.5.10"
+  },
+  {
     "checksum": "sha256:82c8232a5cb420246457d65a5014602feb8b288079cdae896e22a2eb6e390b58",
     "created_at": "2025-06-15T22:04:07.945456",
     "features": [],
@@ -101388,6 +101484,30 @@
     "url": "https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.512.0/ibm-semeru-open-jre_x64_linux_8.0.512.0.tar.gz",
     "vendor": "semeru",
     "version": "8.0.512.0"
+  },
+  {
+    "checksum": "sha256:08071f88c01a34b86ee55506b6a54b8b8082ef942008dd9cda5bad3c9838fa94",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "8.0.514.0",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.514.0/ibm-semeru-open-jdk_x64_linux_8.0.514.0.tar.gz",
+    "vendor": "semeru",
+    "version": "8.0.514.0"
+  },
+  {
+    "checksum": "sha256:bb6e1012524f153f5ac1f7b01261efadcc3a066d7933f18963ce7c62a0626dfc",
+    "created_at": "2026-12-18T01:14:31.473425",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "8.0.514.0",
+    "jvm_impl": "openj9",
+    "url": "https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.514.0/ibm-semeru-open-jre_x64_linux_8.0.514.0.tar.gz",
+    "vendor": "semeru",
+    "version": "8.0.514.0"
   },
   {
     "checksum": "sha256:f1fea5d3049754ad13f9b90d90beb9157dbd7e84e00c255c2cef81441f0f348e",
