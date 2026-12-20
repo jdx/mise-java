@@ -4600,6 +4600,30 @@
     "version": "28.0.61.0"
   },
   {
+    "checksum": "sha256:9cd511d57a1f0eed85bc608f8d773b9ace089fc574fb73cdbd48fbcb34e7084b",
+    "created_at": "2026-12-20T00:25:39.184441",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "28.0.0",
+    "jvm_impl": "hotspot",
+    "url": "https://cdn.azul.com/zulu/bin/zulu28.0.63-beta-jdk28.0.0-beta.27-win_x64.zip",
+    "vendor": "zulu",
+    "version": "28.0.63.0"
+  },
+  {
+    "checksum": "sha256:43a717f8e097d216e5b06f769f71ae56a83b1334ff607aab5898e236d37aeab1",
+    "created_at": "2026-12-20T00:25:39.184441",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "28.0.0",
+    "jvm_impl": "hotspot",
+    "url": "https://cdn.azul.com/zulu/bin/zulu28.0.65-beta-jdk28.0.0-beta.28-win_x64.zip",
+    "vendor": "zulu",
+    "version": "28.0.65.0"
+  },
+  {
     "checksum": "md5:4876037ba4d308da6e96be575ca6b31b",
     "created_at": "2025-03-28T22:02:59.599901",
     "features": [],
@@ -6016,14 +6040,26 @@
     "version": "28.0.0-ea+28"
   },
   {
-    "checksum": "sha256:7d7bac0f72727ded09039184d3947c6300d7f8a3cc2b03341d53cd91e9ca6700",
-    "created_at": "2026-12-11T11:24:56.692611",
+    "checksum": "sha256:afac71b122dbe4b2ae9f98643c5521af334e4652902bdb2a8b026e48a2f2ac07",
+    "created_at": "2026-12-19T01:01:43.017688",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "28.0.0-ea+29",
+    "jvm_impl": "hotspot",
+    "url": "https://download.java.net/java/early_access/jdk28/29/GPL/openjdk-28-ea+29_windows-x64_bin.zip",
+    "vendor": "openjdk",
+    "version": "28.0.0-ea+29"
+  },
+  {
+    "checksum": "sha256:afac71b122dbe4b2ae9f98643c5521af334e4652902bdb2a8b026e48a2f2ac07",
+    "created_at": "2026-12-19T01:01:43.017688",
     "features": [],
     "file_type": "zip",
     "image_type": "jdk",
     "java_version": "28.0.0-ea",
     "jvm_impl": "hotspot",
-    "url": "https://download.java.net/java/early_access/jdk28/28/GPL/openjdk-28-ea+28_windows-x64_bin.zip",
+    "url": "https://download.java.net/java/early_access/jdk28/29/GPL/openjdk-28-ea+29_windows-x64_bin.zip",
     "vendor": "openjdk",
     "version": "28.0.0-ea"
   },

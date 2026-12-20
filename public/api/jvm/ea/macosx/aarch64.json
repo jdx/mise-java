@@ -4588,6 +4588,54 @@
     "version": "28.0.61.0"
   },
   {
+    "checksum": "sha256:57df61d63da18d8e3dd58d66887d907f4f7c384040a58ae3ee06745ae5a8dc31",
+    "created_at": "2026-12-20T00:25:39.184441",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0",
+    "jvm_impl": "hotspot",
+    "url": "https://cdn.azul.com/zulu/bin/zulu28.0.63-beta-jdk28.0.0-beta.27-macosx_aarch64.tar.gz",
+    "vendor": "zulu",
+    "version": "28.0.63.0"
+  },
+  {
+    "checksum": "sha256:4b70f227b2c8066a6dced4393045d4fdadfbd16374420db71f5c3c1e14ea766d",
+    "created_at": "2026-12-20T00:25:39.184441",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "28.0.0",
+    "jvm_impl": "hotspot",
+    "url": "https://cdn.azul.com/zulu/bin/zulu28.0.63-beta-jdk28.0.0-beta.27-macosx_aarch64.zip",
+    "vendor": "zulu",
+    "version": "28.0.63.0"
+  },
+  {
+    "checksum": "sha256:ec88f4d4210ee926f0cda12e20b3dc49d22c6aa52f67eba71227e2a3bed15e3c",
+    "created_at": "2026-12-20T00:25:39.184441",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0",
+    "jvm_impl": "hotspot",
+    "url": "https://cdn.azul.com/zulu/bin/zulu28.0.65-beta-jdk28.0.0-beta.28-macosx_aarch64.tar.gz",
+    "vendor": "zulu",
+    "version": "28.0.65.0"
+  },
+  {
+    "checksum": "sha256:c77824ac378e82db1789db6663fb1a95ea4e48ae74e44297b615327eec8ae36d",
+    "created_at": "2026-12-20T00:25:39.184441",
+    "features": [],
+    "file_type": "zip",
+    "image_type": "jdk",
+    "java_version": "28.0.0",
+    "jvm_impl": "hotspot",
+    "url": "https://cdn.azul.com/zulu/bin/zulu28.0.65-beta-jdk28.0.0-beta.28-macosx_aarch64.zip",
+    "vendor": "zulu",
+    "version": "28.0.65.0"
+  },
+  {
     "checksum": "md5:64fca690c1e1799d71ad2fb302bf4794",
     "created_at": "2025-03-28T22:02:59.599901",
     "features": [],
@@ -6040,14 +6088,26 @@
     "version": "28.0.0-ea+28"
   },
   {
-    "checksum": "sha256:fe9ff7929aba8bfd5df7d90ef8c15fb685dd2f119de25d5c991182cfc81b9b1e",
-    "created_at": "2026-12-11T11:24:56.692611",
+    "checksum": "sha256:f6f2f2aed30d2439941e2fa05985449dadf7022d8868676946f57e4f15cc8983",
+    "created_at": "2026-12-19T01:01:43.017688",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0-ea+29",
+    "jvm_impl": "hotspot",
+    "url": "https://download.java.net/java/early_access/jdk28/29/GPL/openjdk-28-ea+29_macos-aarch64_bin.tar.gz",
+    "vendor": "openjdk",
+    "version": "28.0.0-ea+29"
+  },
+  {
+    "checksum": "sha256:f6f2f2aed30d2439941e2fa05985449dadf7022d8868676946f57e4f15cc8983",
+    "created_at": "2026-12-19T01:01:43.017688",
     "features": [],
     "file_type": "tar.gz",
     "image_type": "jdk",
     "java_version": "28.0.0-ea",
     "jvm_impl": "hotspot",
-    "url": "https://download.java.net/java/early_access/jdk28/28/GPL/openjdk-28-ea+28_macos-aarch64_bin.tar.gz",
+    "url": "https://download.java.net/java/early_access/jdk28/29/GPL/openjdk-28-ea+29_macos-aarch64_bin.tar.gz",
     "vendor": "openjdk",
     "version": "28.0.0-ea"
   },

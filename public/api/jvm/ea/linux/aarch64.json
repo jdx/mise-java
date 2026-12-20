@@ -4112,6 +4112,30 @@
     "version": "28.0.61.0"
   },
   {
+    "checksum": "sha256:6746e7be9c5d48616adae8f818f6415869801e9dd12d58b3372cf857fffbf666",
+    "created_at": "2026-12-20T00:25:39.184441",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0",
+    "jvm_impl": "hotspot",
+    "url": "https://cdn.azul.com/zulu/bin/zulu28.0.63-beta-jdk28.0.0-beta.27-linux_aarch64.tar.gz",
+    "vendor": "zulu",
+    "version": "28.0.63.0"
+  },
+  {
+    "checksum": "sha256:855dbe7d9566d55abfa49b8ce9e4122839a05753e7109ea3b4a2c8935cf5defb",
+    "created_at": "2026-12-20T00:25:39.184441",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0",
+    "jvm_impl": "hotspot",
+    "url": "https://cdn.azul.com/zulu/bin/zulu28.0.65-beta-jdk28.0.0-beta.28-linux_aarch64.tar.gz",
+    "vendor": "zulu",
+    "version": "28.0.65.0"
+  },
+  {
     "checksum": "sha256:c047640badcbb2ccca82237cd6ed7e514c5177ccf5102a4d1fe6c237153dee73",
     "created_at": "2025-03-28T22:02:59.599901",
     "features": [
@@ -5778,14 +5802,26 @@
     "version": "28.0.0-ea+28"
   },
   {
-    "checksum": "sha256:ac20666c381e279e96f533339329624d7b342dd8ff78c3c8222a3572bb6982bc",
-    "created_at": "2026-12-11T11:24:56.692611",
+    "checksum": "sha256:197e4b403dcd22b27d3fd020db8e7495063793898da92f49bfaeafba1286c546",
+    "created_at": "2026-12-19T01:01:43.017688",
+    "features": [],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "28.0.0-ea+29",
+    "jvm_impl": "hotspot",
+    "url": "https://download.java.net/java/early_access/jdk28/29/GPL/openjdk-28-ea+29_linux-aarch64_bin.tar.gz",
+    "vendor": "openjdk",
+    "version": "28.0.0-ea+29"
+  },
+  {
+    "checksum": "sha256:197e4b403dcd22b27d3fd020db8e7495063793898da92f49bfaeafba1286c546",
+    "created_at": "2026-12-19T01:01:43.017688",
     "features": [],
     "file_type": "tar.gz",
     "image_type": "jdk",
     "java_version": "28.0.0-ea",
     "jvm_impl": "hotspot",
-    "url": "https://download.java.net/java/early_access/jdk28/28/GPL/openjdk-28-ea+28_linux-aarch64_bin.tar.gz",
+    "url": "https://download.java.net/java/early_access/jdk28/29/GPL/openjdk-28-ea+29_linux-aarch64_bin.tar.gz",
     "vendor": "openjdk",
     "version": "28.0.0-ea"
   },
