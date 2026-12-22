@@ -198,6 +198,8 @@ mod test {
             let latest_versions = ["21.0.7", "24.0.1", "25.0.5.1", "27"].map(String::from);
             replace_with_latest_version(&mut anchor, &latest_versions);
             assert_eq!(anchor.href, expected);
+            // map_release reads the version from the name's last segment.
+            assert_eq!(anchor.name.rsplit('/').next(), expected.rsplit('/').next());
         }
     }
 
