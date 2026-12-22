@@ -69,6 +69,12 @@ impl Vendor for Oracle {
         jvm_data.extend(data);
         Ok(())
     }
+
+    // `/latest/` links serve a newer build after every release, so rows stored
+    // for them have a wrong version and checksum.
+    fn obsolete_url_pattern(&self) -> Option<&'static str> {
+        Some("https://download.oracle.com/java/%/latest/%")
+    }
 }
 
 fn map_release(a: &AnchorElement) -> Result<JvmData> {

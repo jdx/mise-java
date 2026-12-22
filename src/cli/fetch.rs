@@ -63,8 +63,21 @@ impl Fetch {
                         Err(err) => {
                             error!("[{name}] failed to write to database: {err}");
                             failure_tx.send(name).unwrap();
+                            return;
                         }
                     };
+
+                    if let Some(pattern) = vendor.obsolete_url_pattern() {
+                        match db.delete_by_url(&name, pattern) {
+                            Ok(result) => {
+                                info!("[{name}] deleted {result} obsolete records")
+                            }
+                            Err(err) => {
+                                error!("[{name}] failed to delete obsolete records: {err}");
+                                failure_tx.send(name).unwrap();
+                            }
+                        }
+                    }
                 });
             };
 

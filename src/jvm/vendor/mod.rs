@@ -79,6 +79,12 @@ pub trait Vendor: Send + Sync {
 
     /// Fetches the data of all available Java versions for a vendor
     fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> Result<()>;
+
+    /// SQL `LIKE` pattern of URLs the vendor no longer publishes. Stored rows
+    /// matching it are deleted after a fetch.
+    fn obsolete_url_pattern(&self) -> Option<&'static str> {
+        None
+    }
 }
 
 /// An anchor element with a name and href
