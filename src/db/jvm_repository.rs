@@ -120,6 +120,15 @@ impl JvmRepository {
         Ok(result)
     }
 
+    pub fn delete_by_url(&self, vendor: &str, url_pattern: &str) -> Result<u64> {
+        let mut conn = self.pool.get()?;
+        let result = conn.execute(
+            "DELETE FROM JVM WHERE vendor = $1 AND url LIKE $2;",
+            &[&vendor, &url_pattern],
+        )?;
+        Ok(result)
+    }
+
     pub fn export_release_type(&self, release_type: &str, arch: &str, os: &str) -> Result<Vec<JvmData>> {
         let stmt = indoc! {
           "SELECT
