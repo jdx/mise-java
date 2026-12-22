@@ -30,18 +30,7 @@ impl Vendor for Oracle {
 
     fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> Result<()> {
         let anchors = fetch_anchors(&build_urls(), |url| HTTP.get_text(url))?;
-        let data = anchors
-            .into_par_iter()
-            .filter(|a| !a.href.contains("graalvm-"))
-            .flat_map(|anchor| match map_release(&anchor) {
-                Ok(release) => vec![release],
-                Err(e) => {
-                    warn!("[oracle] {e}");
-                    vec![]
-                }
-            })
-            .collect::<Vec<_>>();
-        jvm_data.extend(data);
+        jvm_data.extend(map_releases(anchors)?);
         Ok(())
     }
 
@@ -83,6 +72,25 @@ fn anchors_from_page(html: &str) -> Vec<AnchorElement> {
             Some(anchor)
         })
         .collect()
+}
+
+/// Maps download links to releases.
+///
+/// Fails if there are none, which means the pages no longer look as expected.
+fn map_releases(anchors: Vec<AnchorElement>) -> Result<Vec<JvmData>> {
+    let releases = anchors
+        .into_par_iter()
+        .filter(|a| !a.href.contains("graalvm-"))
+        .flat_map(|anchor| match map_release(&anchor) {
+            Ok(release) => vec![release],
+            Err(e) => {
+                warn!("[oracle] {e}");
+                vec![]
+            }
+        })
+        .collect::<Vec<_>>();
+    eyre::ensure!(!releases.is_empty(), "no releases found on the release pages");
+    Ok(releases)
 }
 
 fn map_release(a: &AnchorElement) -> Result<JvmData> {
@@ -189,6 +197,17 @@ fn build_urls() -> Vec<String> {
 #[cfg(test)]
 mod test {
     use super::*;
+
+    #[test]
+    fn test_map_releases_fails_without_releases() {
+        let unparsable = AnchorElement {
+            name: "readme.zip".to_string(),
+            href: "https://example.com/readme.zip".to_string(),
+        };
+
+        assert!(map_releases(vec![]).is_err());
+        assert!(map_releases(vec![unparsable]).is_err());
+    }
 
     #[test]
     fn test_fetch_anchors_fails_when_a_page_fails() {
