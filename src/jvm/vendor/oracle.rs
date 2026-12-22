@@ -4,9 +4,9 @@ use crate::{
     http::HTTP,
     jvm::{JvmData, vendor::anchors_from_doc},
 };
-use eyre::Result;
-use log::{debug, error, warn};
-use rayon::iter::{IntoParallelIterator, ParallelIterator};
+use eyre::{Result, WrapErr};
+use log::{debug, warn};
+use rayon::iter::{IntoParallelIterator, IntoParallelRefIterator, ParallelIterator};
 use scraper::{Html, Selector};
 use xx::regex;
 
@@ -29,32 +29,7 @@ impl Vendor for Oracle {
     }
 
     fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> Result<()> {
-        let anchors: Vec<AnchorElement> = build_urls()
-            .into_par_iter()
-            .flat_map(|url| {
-                let releases_html = match HTTP.get_text(&url) {
-                    Ok(releases_html) => releases_html,
-                    Err(e) => {
-                        error!("[oracle] error fetching releases: {e}");
-                        "".to_string()
-                    }
-                };
-                let document = Html::parse_document(&releases_html);
-                let latest_versions = extract_latest_versions(&document);
-                anchors_from_doc(&document, "a:is([href$='.dep'], [href$='.dmg'], [href$='.exe'], [href$='.msi'], [href$='.rpm'], [href$='.tar.gz'], [href$='.zip'])")
-                  .into_iter()
-                  .filter_map(|mut anchor| {
-                    replace_with_latest_version(&mut anchor, &latest_versions);
-                    // A `/latest/` link changes content with every release, so it
-                    // cannot be published without knowing which version it is now.
-                    if anchor.href.contains("/latest/") {
-                        warn!("[oracle] no version found for {}", anchor.href);
-                        return None;
-                    }
-                    Some(anchor)
-                }).collect::<Vec<_>>()
-            })
-            .collect::<Vec<_>>();
+        let anchors = fetch_anchors(&build_urls(), |url| HTTP.get_text(url))?;
         let data = anchors
             .into_par_iter()
             .filter(|a| !a.href.contains("graalvm-"))
@@ -75,6 +50,39 @@ impl Vendor for Oracle {
     fn obsolete_url_pattern(&self) -> Option<&'static str> {
         Some("https://download.oracle.com/java/%/latest/%")
     }
+}
+
+/// Downloads the release pages and returns their download links.
+///
+/// Fails if any page cannot be fetched: an `Ok` result lets stored rows be
+/// deleted, so it must not stand for a partial scrape.
+fn fetch_anchors(urls: &[String], get_text: impl Fn(&str) -> Result<String> + Sync) -> Result<Vec<AnchorElement>> {
+    let pages = urls
+        .par_iter()
+        .map(|url| {
+            let html = get_text(url).wrap_err_with(|| format!("error fetching releases from {url}"))?;
+            Ok(anchors_from_page(&html))
+        })
+        .collect::<Result<Vec<_>>>()?;
+    Ok(pages.into_iter().flatten().collect())
+}
+
+fn anchors_from_page(html: &str) -> Vec<AnchorElement> {
+    let document = Html::parse_document(html);
+    let latest_versions = extract_latest_versions(&document);
+    anchors_from_doc(&document, "a:is([href$='.dep'], [href$='.dmg'], [href$='.exe'], [href$='.msi'], [href$='.rpm'], [href$='.tar.gz'], [href$='.zip'])")
+        .into_iter()
+        .filter_map(|mut anchor| {
+            replace_with_latest_version(&mut anchor, &latest_versions);
+            // A `/latest/` link changes content with every release, so it
+            // cannot be published without knowing which version it is now.
+            if anchor.href.contains("/latest/") {
+                warn!("[oracle] no version found for {}", anchor.href);
+                return None;
+            }
+            Some(anchor)
+        })
+        .collect()
 }
 
 fn map_release(a: &AnchorElement) -> Result<JvmData> {
@@ -181,6 +189,17 @@ fn build_urls() -> Vec<String> {
 #[cfg(test)]
 mod test {
     use super::*;
+
+    #[test]
+    fn test_fetch_anchors_fails_when_a_page_fails() {
+        let urls = ["ok".to_string(), "down".to_string()];
+        let result = fetch_anchors(&urls, |url| match url {
+            "ok" => Ok(r#"<a href="jdk-21_linux-x64_bin.tar.gz">jdk</a>"#.to_string()),
+            _ => Err(eyre::eyre!("503 Service Unavailable")),
+        });
+
+        assert!(result.is_err());
+    }
 
     #[test]
     fn test_replace_with_latest_version() {
