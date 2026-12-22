@@ -72,12 +72,7 @@ impl Vendor for Oracle {
 }
 
 fn map_release(a: &AnchorElement) -> Result<JvmData> {
-    let name = a
-        .name
-        .split("/")
-        .last()
-        .ok_or_else(|| eyre::eyre!("no name found"))?
-        .to_string();
+    let name = file_name(a)?;
     let filename_meta = meta_from_name(&name)?;
     let sha256_url = format!("{}.sha256", a.href.clone());
     let sha256 = match HTTP.get_text(&sha256_url) {
@@ -105,6 +100,16 @@ fn map_release(a: &AnchorElement) -> Result<JvmData> {
         vendor: "oracle".to_string(),
         ..Default::default()
     })
+}
+
+fn file_name(a: &AnchorElement) -> Result<String> {
+    // Archive pages put a trailing space in the text of the Linux aarch64 links.
+    a.name
+        .trim()
+        .split('/')
+        .next_back()
+        .map(str::to_string)
+        .ok_or_else(|| eyre::eyre!("no name found"))
 }
 
 fn extract_latest_versions(document: &Html) -> Vec<String> {
@@ -220,6 +225,18 @@ mod test {
         for version in ["27", "25.0.5.1", "24.0.1"] {
             assert!(versions.contains(&version.to_string()), "missing {version}");
         }
+    }
+
+    #[test]
+    fn test_file_name_ignores_surrounding_whitespace() {
+        let href = "https://download.oracle.com/java/25/archive/jdk-25.0.5_linux-aarch64_bin.tar.gz";
+        let anchor = AnchorElement {
+            href: href.to_string(),
+            name: format!("{href} "),
+        };
+        let name = file_name(&anchor).unwrap();
+        assert_eq!(name, "jdk-25.0.5_linux-aarch64_bin.tar.gz");
+        assert!(meta_from_name(&name).is_ok());
     }
 
     #[test]
