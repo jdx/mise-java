@@ -12894,6 +12894,34 @@
     "version": "21.0.14-ea.5"
   },
   {
+    "checksum": "sha256:809fd1ec24b7d26ec60982917121e26993b85264be792196c222369f809f9314",
+    "created_at": "2026-12-23T02:01:34.555065",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jdk",
+    "java_version": "21.0.14-ea.6",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-21.0.14%2B6/sapmachine-jdk-21.0.14-ea.6_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "21.0.14-ea.6"
+  },
+  {
+    "checksum": "sha256:1ee73b6a22d5eaebc5ffd37146f48be66452ec646183b2acd3a94d58bd828e59",
+    "created_at": "2026-12-23T02:01:34.555065",
+    "features": [
+      "musl"
+    ],
+    "file_type": "tar.gz",
+    "image_type": "jre",
+    "java_version": "21.0.14-ea.6",
+    "jvm_impl": "hotspot",
+    "url": "https://github.com/SAP/SapMachine/releases/download/sapmachine-21.0.14%2B6/sapmachine-jre-21.0.14-ea.6_linux-x64-musl_bin.tar.gz",
+    "vendor": "sapmachine",
+    "version": "21.0.14-ea.6"
+  },
+  {
     "checksum": "sha256:557e493e55f57814b46014c3978b650e7ff9de8c45bf856df0d92ebc27f50646",
     "created_at": "2025-03-28T22:04:28.081056",
     "features": [
