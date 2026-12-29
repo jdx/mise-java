@@ -1,6 +1,6 @@
 use std::{fs::File, path::PathBuf};
 
-use eyre::Result;
+use jdx_err::Result;
 use log::info;
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use serde_json::{Map, Value};
@@ -47,7 +47,7 @@ impl Vendor {
     pub fn run(self) -> Result<()> {
         let conf = Conf::try_get()?;
         if conf.export.path.is_none() {
-            return Err(eyre::eyre!("export.path is not configured"));
+            return Err(jdx_err::err!("export.path is not configured"));
         }
         let conn_pool = ConnectionPool::get_pool()?;
         let db = JvmRepository::new(conn_pool)?;

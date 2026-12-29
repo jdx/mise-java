@@ -1,4 +1,4 @@
-use eyre::Result;
+use jdx_err::Result;
 use std::collections::HashSet;
 use xx::regex;
 
@@ -30,7 +30,7 @@ impl Vendor for Kona {
         "kona".to_string()
     }
 
-    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> eyre::Result<()> {
+    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> jdx_err::Result<()> {
         for version in &["8", "11", "17", "21", "25"] {
             debug!("[kona] fetching releases for version: {version}");
             let repo = format!("Tencent/TencentKona-{version}");
@@ -146,7 +146,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
     debug!("[kona] parsing name: {name}");
     let capture = regex!(r"^TencentKona-?([0-9b.]{1,})(?:[_-](ea))?[-_]jdk_(?:(fiber|vector-api)_)?(linux[-_]musl|linux|macosx|windows)-(aarch64|x86_64)(?:_8u\d+)?(?:_(notarized|signed))?\.(tar\.gz|zip)$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression did not match name: {name}"))?;
+        .ok_or_else(|| jdx_err::err!("regular expression did not match name: {name}"))?;
 
     let version = capture.get(1).unwrap().as_str().to_string();
     let features_1 = capture.get(3).map_or("", |m| m.as_str());

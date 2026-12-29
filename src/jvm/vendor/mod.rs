@@ -4,8 +4,8 @@ use std::{
 };
 
 use comrak::{Options, markdown_to_html};
-use eyre::Result;
 use indoc::formatdoc;
+use jdx_err::Result;
 use log::info;
 use scraper::{Html, Selector};
 use xx::regex;

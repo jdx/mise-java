@@ -1,6 +1,6 @@
 use clap::{FromArgMatches, Subcommand};
-use color_eyre::Result;
 use indoc::indoc;
+use jdx_err::Result;
 
 mod export;
 mod fetch;

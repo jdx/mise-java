@@ -4,7 +4,7 @@ use crate::{
     http::HTTP,
     jvm::{JvmData, vendor::anchors_from_doc},
 };
-use eyre::{Result, WrapErr};
+use jdx_err::{Result, WrapErr};
 use log::{debug, warn};
 use rayon::iter::{IntoParallelIterator, IntoParallelRefIterator, ParallelIterator};
 use scraper::{Html, Selector};
@@ -89,7 +89,7 @@ fn map_releases(anchors: Vec<AnchorElement>) -> Result<Vec<JvmData>> {
             }
         })
         .collect::<Vec<_>>();
-    eyre::ensure!(!releases.is_empty(), "no releases found on the release pages");
+    jdx_err::ensure!(!releases.is_empty(), "no releases found on the release pages");
     Ok(releases)
 }
 
@@ -131,7 +131,7 @@ fn file_name(a: &AnchorElement) -> Result<String> {
         .split('/')
         .next_back()
         .map(str::to_string)
-        .ok_or_else(|| eyre::eyre!("no name found"))
+        .ok_or_else(|| jdx_err::err!("no name found"))
 }
 
 fn extract_latest_versions(document: &Html) -> Vec<String> {
@@ -174,7 +174,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
     let capture =
         regex!(r"^jdk-([0-9+.]{2,})_(linux|macos|windows)-(x64|aarch64)_bin\.(dep|dmg|exe|msi|rpm|tar\.gz|zip)$")
             .captures(name)
-            .ok_or_else(|| eyre::eyre!("regular expression did not match for {}", name))?;
+            .ok_or_else(|| jdx_err::err!("regular expression did not match for {}", name))?;
 
     let version = capture.get(1).unwrap().as_str().to_string();
     let os = capture.get(2).unwrap().as_str().to_string();
@@ -214,7 +214,7 @@ mod test {
         let urls = ["ok".to_string(), "down".to_string()];
         let result = fetch_anchors(&urls, |url| match url {
             "ok" => Ok(r#"<a href="jdk-21_linux-x64_bin.tar.gz">jdk</a>"#.to_string()),
-            _ => Err(eyre::eyre!("503 Service Unavailable")),
+            _ => Err(jdx_err::err!("503 Service Unavailable")),
         });
 
         assert!(result.is_err());
@@ -267,7 +267,7 @@ mod test {
         let versions = extract_latest_versions(&document);
         assert_eq!(versions.len(), 3);
         for version in ["27", "25.0.5.1", "24.0.1"] {
-            assert!(versions.contains(&version.to_string()), "missing {version}");
+            assert!(versions.iter().any(|i| i == version), "missing {version}");
         }
     }
 

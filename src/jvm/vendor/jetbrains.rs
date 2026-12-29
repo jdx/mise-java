@@ -5,7 +5,7 @@ use crate::{
     http::HTTP,
     jvm::JvmData,
 };
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, error, warn};
 use rayon::iter::IntoParallelIterator;
 use rayon::iter::ParallelIterator;
@@ -31,7 +31,7 @@ impl Vendor for Jetbrains {
         "jetbrains".to_string()
     }
 
-    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> eyre::Result<()> {
+    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> jdx_err::Result<()> {
         let releases = github::list_releases("JetBrains/JetBrainsRuntime")?;
         let data = releases
             .into_par_iter()
@@ -66,11 +66,11 @@ impl Vendor for Jetbrains {
 }
 
 fn map_release(release: &GitHubRelease, a: &ElementRef<'_>) -> Result<JvmData> {
-    let href = a.value().attr("href").ok_or_else(|| eyre::eyre!("no href found"))?;
+    let href = a.value().attr("href").ok_or_else(|| jdx_err::err!("no href found"))?;
     let name = href
         .split("/")
         .last()
-        .ok_or_else(|| eyre::eyre!("no name found"))?
+        .ok_or_else(|| jdx_err::err!("no name found"))?
         .to_string();
     let filename_meta = meta_from_name(&name)?;
     let sha512_url = format!("{}.checksum", href);
@@ -116,7 +116,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
     debug!("[jetbrains] parsing name: {name}");
     let capture = regex!(r"^jbr(sdk)?(?:_\w+)?-([0-9][0-9\+._]{1,})-(linux-musl|linux|osx|macos|windows)-(aarch64|x64|x86)(?:-\w+)?-(b[0-9\+.]{1,})(?:_\w+)?\.(tar\.gz|zip|pkg)$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression did not match for {}", name))?;
+        .ok_or_else(|| jdx_err::err!("regular expression did not match for {}", name))?;
 
     let image_type = capture
         .get(1)

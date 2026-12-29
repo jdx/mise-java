@@ -12,7 +12,7 @@ enum Commands {
 }
 
 impl Commands {
-    pub fn run(self) -> eyre::Result<()> {
+    pub fn run(self) -> jdx_err::Result<()> {
         match self {
             Self::Arch(cmd) => cmd.run(),
             Self::Os(cmd) => cmd.run(),
@@ -29,7 +29,7 @@ pub struct Ls {
 }
 
 impl Ls {
-    pub fn run(self) -> eyre::Result<()> {
+    pub fn run(self) -> jdx_err::Result<()> {
         self.command.run()
     }
 }

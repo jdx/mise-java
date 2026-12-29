@@ -1,8 +1,8 @@
 use std::collections::HashSet;
 
-use eyre::Result;
 use indoc::formatdoc;
 use itertools::Itertools;
+use jdx_err::Result;
 use log::debug;
 use serde::{Deserialize, Serialize};
 
@@ -89,7 +89,7 @@ fn arch_from_name(name: &str) -> Result<&str> {
     debug!("[zulu] parsing name: {name}");
     let capture = regex!(r"^.*[._-](aarch32hf|aarch32sf|aarch64|amd64|arm64|musl_aarch64|i386|i686|musl_x64|ppc32hf|ppc32spe|ppc64|sparcv9|x64|x86_64|x86lx32|x86lx64)\..*$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression failed for name: {name}"))?;
+        .ok_or_else(|| jdx_err::err!("regular expression failed for name: {name}"))?;
 
     let arch = capture.get(1).unwrap().as_str();
     Ok(arch)

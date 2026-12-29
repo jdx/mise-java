@@ -1,5 +1,5 @@
 use crossbeam_channel::{select, unbounded};
-use eyre::{Result, bail};
+use jdx_err::{Result, bail};
 use log::{error, info};
 use std::{collections::HashMap, sync::Arc};
 

@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, warn};
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use serde::Deserialize;
@@ -147,7 +147,7 @@ fn map_file(file_key: &str, file_data: &FileData) -> Result<Option<JvmData>> {
     let filename = url
         .rsplit('/')
         .next()
-        .ok_or_else(|| eyre::eyre!("no filename in URL: {url}"))?;
+        .ok_or_else(|| jdx_err::err!("no filename in URL: {url}"))?;
 
     // Parse filename to extract os, arch, and java version
     let meta = meta_from_name(filename)?;
@@ -234,7 +234,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
         });
     }
 
-    Err(eyre::eyre!("regular expression did not match for {}", name))
+    Err(jdx_err::err!("regular expression did not match for {}", name))
 }
 
 #[cfg(test)]

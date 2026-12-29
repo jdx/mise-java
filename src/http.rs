@@ -2,7 +2,7 @@
 use std::sync::LazyLock;
 use std::time::Duration;
 
-use eyre::Result;
+use jdx_err::Result;
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 use log::{debug, warn};
@@ -64,7 +64,7 @@ impl Client {
         debug!("GET {url} {}", resp.status());
         display_github_rate_limit(&resp);
         resp.error_for_status_ref()?;
-        Ok::<(T, HeaderMap), eyre::Error>((resp.json()?, headers))
+        Ok::<(T, HeaderMap), jdx_err::Error>((resp.json()?, headers))
     }
 
     pub fn get_text<U: IntoUrl>(&self, url: U) -> Result<String> {

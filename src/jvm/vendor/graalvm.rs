@@ -6,7 +6,7 @@ use crate::{
     http::HTTP,
     jvm::JvmData,
 };
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, warn};
 use rayon::iter::IntoParallelIterator;
 use rayon::iter::ParallelIterator;
@@ -72,7 +72,7 @@ fn map_asset(asset: &GitHubAsset) -> Result<JvmData> {
     } else if asset.name.starts_with("graalvm-community") {
         map_community(asset)
     } else {
-        Err(eyre::eyre!("unknown asset: {}", asset.name))
+        Err(jdx_err::err!("unknown asset: {}", asset.name))
     }
 }
 
@@ -158,7 +158,7 @@ fn meta_from_name_ce(name: &str) -> Result<FileNameMeta> {
     debug!("[graalvm] parsing name: {name}");
     let capture = regex!(r"^graalvm-ce-(?:complete-)?java([0-9]{1,2})-(linux|darwin|windows)-(aarch64|amd64)-([0-9+.]{2,})\.(zip|tar\.gz)$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression did not match name: {name}"))?;
+        .ok_or_else(|| jdx_err::err!("regular expression did not match name: {name}"))?;
 
     let java_version = capture.get(1).unwrap().as_str().to_string();
     let os = capture.get(2).unwrap().as_str().to_string();
@@ -179,7 +179,7 @@ fn meta_from_name_community(name: &str) -> Result<FileNameMeta> {
     debug!("[graalvm] parsing name: {name}");
     let capture = regex!(r"^graalvm-community-jdk-(?:[0-9]+i[0-9]+-)?([0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)*)_(linux|macos|windows)-(aarch64|x64)_bin\.(zip|tar\.gz)$")
       .captures(name)
-      .ok_or_else(|| eyre::eyre!("regular expression did not match name: {name}"))?;
+      .ok_or_else(|| jdx_err::err!("regular expression did not match name: {name}"))?;
 
     let java_version = capture.get(1).unwrap().as_str().to_string();
     let os = capture.get(2).unwrap().as_str().to_string();

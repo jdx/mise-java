@@ -1,8 +1,8 @@
 use std::collections::HashSet;
 
 use crate::jvm::JvmData;
-use eyre::Result;
 use indoc::indoc;
+use jdx_err::Result;
 use jiff::civil::DateTime;
 use postgres_openssl::MakeTlsConnector;
 use r2d2::Pool;

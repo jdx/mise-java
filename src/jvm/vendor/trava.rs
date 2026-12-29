@@ -7,7 +7,7 @@ use super::Vendor;
 use super::normalize_architecture;
 use super::normalize_os;
 use super::normalize_version;
-use eyre::Result;
+use jdx_err::Result;
 use log::debug;
 use log::warn;
 use rayon::iter::IntoParallelIterator;
@@ -101,14 +101,14 @@ fn version_from_tag(version: &str, tag: &str) -> Result<String> {
     match version {
         "8" => version_from_tag_8(tag),
         "11" => version_from_tag_11(tag),
-        _ => Err(eyre::eyre!("unknown version: {}", version)),
+        _ => Err(jdx_err::err!("unknown version: {}", version)),
     }
 }
 
 fn version_from_tag_8(tag: &str) -> Result<String> {
     let capture = regex!(r"^dcevm8u([0-9]+)b([0-9])+$")
         .captures(tag)
-        .ok_or_else(|| eyre::eyre!("regular expression failed for tag: {}", tag))?;
+        .ok_or_else(|| jdx_err::err!("regular expression failed for tag: {}", tag))?;
     let major = capture.get(1).unwrap().as_str();
     let build = capture.get(2).unwrap().as_str();
     Ok(format!("8.0.{major}+{build}"))
@@ -117,7 +117,7 @@ fn version_from_tag_8(tag: &str) -> Result<String> {
 fn version_from_tag_11(tag: &str) -> Result<String> {
     let capture = regex!(r"^dcevm-(11\.[0-9.+]+)$")
         .captures(tag)
-        .ok_or_else(|| eyre::eyre!("regular expression failed for tag: {}", tag))?;
+        .ok_or_else(|| jdx_err::err!("regular expression failed for tag: {}", tag))?;
     let major = capture.get(1).unwrap().as_str();
     Ok(major.to_string())
 }
@@ -126,7 +126,7 @@ fn meta_from_name(version: &str, name: &str) -> Result<FileNameMeta> {
     match version {
         "8" => meta_from_name_8(name),
         "11" => meta_from_name_11(name),
-        _ => Err(eyre::eyre!("unknown version: {}", version)),
+        _ => Err(jdx_err::err!("unknown version: {}", version)),
     }
 }
 
@@ -134,7 +134,7 @@ fn meta_from_name_8(name: &str) -> Result<FileNameMeta> {
     debug!("[trava] parsing name: {name}");
     let capture = regex!(r"^java8-openjdk-dcevm-(linux|osx|windows)\.(.*)$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression failed for name: {name}"))?;
+        .ok_or_else(|| jdx_err::err!("regular expression failed for name: {name}"))?;
 
     let arch = "x86_64".to_string();
     let os = capture.get(1).unwrap().as_str().to_string();
@@ -147,7 +147,7 @@ fn meta_from_name_11(name: &str) -> Result<FileNameMeta> {
     debug!("[trava] parsing name: {name}");
     let capture = regex!(r"^(?:java11-openjdk|Openjdk11u)-dcevm-(linux|osx|mac|windows)-?(amd64|arm64|x64)?\.(.*)$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression failed for name: {name}"))?;
+        .ok_or_else(|| jdx_err::err!("regular expression failed for name: {name}"))?;
 
     let os = capture.get(1).unwrap().as_str().to_string();
     let arch = capture.get(2).map_or("x86_64", |m| m.as_str()).to_string();

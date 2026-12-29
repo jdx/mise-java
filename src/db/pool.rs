@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use eyre::Result;
+use jdx_err::Result;
 use openssl::ssl::{SslConnector, SslMethod};
 use postgres_openssl::MakeTlsConnector;
 use r2d2::Pool;
@@ -57,12 +57,12 @@ impl ConnectionPool {
                         .build(manager)?;
                     Ok(pool)
                 } else {
-                    Err(eyre::eyre!(
+                    Err(jdx_err::err!(
                         "unsupported database URL scheme: expected postgres:// or postgresql://"
                     ))
                 }
             }
-            None => Err(eyre::eyre!("database.url is not configured")),
+            None => Err(jdx_err::err!("database.url is not configured")),
         }
     }
 }

@@ -1,6 +1,6 @@
 use std::sync::LazyLock;
 
-use eyre::Result;
+use jdx_err::Result;
 use versions::Versioning;
 
 use crate::{build_time::BUILD_TIME, env};
