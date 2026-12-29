@@ -12,7 +12,7 @@ enum Commands {
 }
 
 impl Commands {
-    pub fn run(self) -> eyre::Result<()> {
+    pub fn run(self) -> jdx_err::Result<()> {
         match self {
             Self::ReleaseType(cmd) => cmd.run(),
             Self::Vendor(cmd) => cmd.run(),
@@ -28,7 +28,7 @@ pub struct Export {
 }
 
 impl Export {
-    pub fn run(self) -> eyre::Result<()> {
+    pub fn run(self) -> jdx_err::Result<()> {
         self.command.run()
     }
 }

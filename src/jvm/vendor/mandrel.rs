@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, warn};
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use xx::regex;
@@ -29,7 +29,7 @@ impl Vendor for Mandrel {
         "mandrel".to_string()
     }
 
-    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> eyre::Result<()> {
+    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> jdx_err::Result<()> {
         debug!("[mandrel] fetching releases");
         let releases = github::list_releases("graalvm/mandrel")?;
         let data = releases
@@ -130,7 +130,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
     let capture =
         regex!(r"^mandrel-java([0-9]{1,2})-(linux|macos|windows)-(amd64|aarch64)-([0-9+.]{2,}.*)(\.tar\.gz|\.zip)$")
             .captures(name)
-            .ok_or_else(|| eyre::eyre!("regular expression did not match name: {name}"))?;
+            .ok_or_else(|| jdx_err::err!("regular expression did not match name: {name}"))?;
 
     let java_version = capture.get(1).unwrap().as_str().to_string();
     let os = capture.get(2).unwrap().as_str().to_string();

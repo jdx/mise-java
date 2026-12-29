@@ -4,7 +4,7 @@ use crate::{
     http::HTTP,
     jvm::JvmData,
 };
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, warn};
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use std::collections::HashSet;
@@ -141,7 +141,7 @@ fn map_asset(release: &GitHubRelease, asset: &GitHubAsset) -> Result<JvmData> {
 fn version_from_tag(tag: &str) -> Result<String> {
     let capture = regex!(r"^(?:jdk-?)?(.*?)(?:[_-]openj9-(.*))?$")
         .captures(tag)
-        .ok_or_else(|| eyre::eyre!("regular expression failed for tag: {}", tag))?;
+        .ok_or_else(|| jdx_err::err!("regular expression failed for tag: {}", tag))?;
     let version = capture.get(1).unwrap().as_str().to_string();
     if let Some(openj_version) = capture.get(2) {
         Ok(format!("{version}_openj9-{}", openj_version.as_str()))
@@ -161,7 +161,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
 fn meta_from_name_other(name: &str) -> Result<FileNameMeta> {
     let capture = regex!(r"^ibm-semeru-(?:open|certified)-(jre|jdk)_(x64|x86-32|x86-64|x86_64|s390x|ppc64|ppc64le|aarch64)_(aix|linux|mac|windows)_(?:.+_openj9-)?.+\.(tar\.gz|zip|msi)$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression failed for name: {name}"))?;
+        .ok_or_else(|| jdx_err::err!("regular expression failed for name: {name}"))?;
 
     let image_type = capture.get(1).unwrap().as_str().to_string();
     let arch = capture.get(2).unwrap().as_str().to_string();
@@ -180,7 +180,7 @@ fn meta_from_name_rpm(name: &str) -> Result<FileNameMeta> {
     let capture =
         regex!(r"^ibm-semeru-(?:open|certified)-[0-9]+-(jre|jdk)-(.+)\.(x86_64|s390x|ppc64|ppc64le|aarch64)\.rpm$")
             .captures(name)
-            .ok_or_else(|| eyre::eyre!("regular expression failed for name: {name}"))?;
+            .ok_or_else(|| jdx_err::err!("regular expression failed for name: {name}"))?;
 
     let os = "linux".to_string();
     let image_type = capture.get(1).unwrap().as_str().to_string();

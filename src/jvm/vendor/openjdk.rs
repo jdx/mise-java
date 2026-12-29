@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, error, warn};
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use xx::regex;
@@ -25,7 +25,7 @@ impl Vendor for OpenJDK {
         "openjdk".to_string()
     }
 
-    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> eyre::Result<()> {
+    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> jdx_err::Result<()> {
         let anchors: Vec<AnchorElement> = vec![
             "archive", "21", "22", "23", "24", "25", "26", "27", "28", "leyden", "loom", "valhalla",
         ]
@@ -63,7 +63,7 @@ fn map_release(a: &AnchorElement) -> Result<JvmData> {
         .href
         .split("/")
         .last()
-        .ok_or_else(|| eyre::eyre!("no name found"))?
+        .ok_or_else(|| jdx_err::err!("no name found"))?
         .to_string();
     let filename_meta = meta_from_name(&name)?;
     let arch = &filename_meta.arch;
@@ -105,7 +105,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
     let capture =
         regex!(r"^openjdk-([0-9]{1,}[^_]*)_(linux|osx|macos|windows)-(aarch64|x64-musl|x64)_bin\.(tar\.gz|zip)$")
             .captures(name)
-            .ok_or_else(|| eyre::eyre!("regular expression did not match for {}", name))?;
+            .ok_or_else(|| jdx_err::err!("regular expression did not match for {}", name))?;
 
     let version = capture.get(1).unwrap().as_str().to_string();
     let os = capture.get(2).unwrap().as_str().to_string();

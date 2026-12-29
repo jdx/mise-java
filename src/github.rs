@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use xx::regex;
 
 use crate::http::HTTP;
-use eyre::Result;
+use jdx_err::Result;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GitHubRelease {
@@ -64,9 +64,9 @@ fn get_page(url: &str) -> Result<(Vec<GitHubRelease>, HeaderMap)> {
 
 fn with_retry<T>(
     mut fetch: impl FnMut() -> Result<T>,
-    is_transient: impl Fn(&eyre::Report) -> bool,
+    is_transient: impl Fn(&jdx_err::Report) -> bool,
     mut sleep: impl FnMut(Duration),
-    mut on_retry: impl FnMut(u32, &eyre::Report),
+    mut on_retry: impl FnMut(u32, &jdx_err::Report),
 ) -> Result<T> {
     let mut attempt = 1;
     loop {
@@ -82,7 +82,7 @@ fn with_retry<T>(
     }
 }
 
-fn is_transient(err: &eyre::Report) -> bool {
+fn is_transient(err: &jdx_err::Report) -> bool {
     err.downcast_ref::<reqwest::Error>().is_some_and(|e| {
         e.is_timeout()
             || e.is_decode()
@@ -105,9 +105,9 @@ fn next_page(headers: &HeaderMap) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use eyre::eyre;
+    use jdx_err::err;
 
-    fn transient(err: &eyre::Report) -> bool {
+    fn transient(err: &jdx_err::Report) -> bool {
         err.to_string() == "transient"
     }
 
@@ -118,7 +118,7 @@ mod tests {
         let result = with_retry(
             || {
                 calls += 1;
-                if calls < 3 { Err(eyre!("transient")) } else { Ok(calls) }
+                if calls < 3 { Err(err!("transient")) } else { Ok(calls) }
             },
             transient,
             |d| sleeps.push(d),
@@ -134,7 +134,7 @@ mod tests {
         let result: Result<()> = with_retry(
             || {
                 calls += 1;
-                Err(eyre!("transient"))
+                Err(err!("transient"))
             },
             transient,
             |_| {},
@@ -150,7 +150,7 @@ mod tests {
         let result: Result<()> = with_retry(
             || {
                 calls += 1;
-                Err(eyre!("422 Unprocessable Entity"))
+                Err(err!("422 Unprocessable Entity"))
             },
             transient,
             |_| {},

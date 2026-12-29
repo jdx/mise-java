@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
 use crate::{http::HTTP, jvm::JvmData};
-use eyre::Result;
+use jdx_err::Result;
 use log::warn;
 use log::{debug, error};
 
@@ -107,7 +107,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
     debug!("[microsoft] parsing name: {name}");
     let capture = regex!(r"^microsoft-jdk-([0-9+.]{3,})-?.*-(alpine|linux|macos|macOS|windows)-(x64|aarch64)\.(.*)$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression did not match for {}", name))?;
+        .ok_or_else(|| jdx_err::err!("regular expression did not match for {}", name))?;
 
     let version = capture.get(1).unwrap().as_str().to_string();
     let os = capture.get(2).unwrap().as_str().to_string();

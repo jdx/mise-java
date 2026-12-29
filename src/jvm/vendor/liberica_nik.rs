@@ -1,8 +1,8 @@
 use std::collections::HashSet;
 
 use crate::{http::HTTP, jvm::JvmData};
-use eyre::Result;
 use indoc::formatdoc;
+use jdx_err::Result;
 use log::{debug, warn};
 use rayon::iter::IntoParallelIterator;
 use rayon::iter::ParallelIterator;
@@ -28,7 +28,7 @@ impl Vendor for LibericaNIK {
         "liberica-nik".to_string()
     }
 
-    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> eyre::Result<()> {
+    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> jdx_err::Result<()> {
         let api_url = formatdoc! {"https://api.bell-sw.com/v1/nik/releases
             ?fields=architecture,downloadUrl,GA,os,bundleType,filename,packageType,size,sha1,version"
         };
@@ -87,7 +87,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
         r"^bellsoft-liberica-vm(?:-core|-full)?-openjdk(?P<java>.*?)-(?P<version>.*?)(-ea)?-(?P<os>.*?)-(?<arch>.*?)-?(?:musl)?.(?P<ext>apk|deb|dmg|msi|pkg|rpm|tar\.gz|zip)$"
     )
     .captures(name)
-    .ok_or_else(|| eyre::eyre!("regular expression did not match name: {name}"))?;
+    .ok_or_else(|| jdx_err::err!("regular expression did not match name: {name}"))?;
 
     let java_version = capture.name("java").unwrap().as_str().to_string();
     let version = capture.name("version").unwrap().as_str().to_string();

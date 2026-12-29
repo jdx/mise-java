@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
-use eyre::Result;
 use indoc::formatdoc;
+use jdx_err::Result;
 use jiff::{Timestamp, civil::DateTime, tz::TimeZone};
 use log::debug;
 use rayon::iter::IntoParallelIterator;

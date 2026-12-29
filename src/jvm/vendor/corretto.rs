@@ -4,7 +4,7 @@ use crate::{
     github::{self, GitHubRelease},
     jvm::JvmData,
 };
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, error, warn};
 use rayon::iter::IntoParallelIterator;
 use rayon::iter::ParallelIterator;
@@ -130,7 +130,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
     debug!("[corretto] parsing name: {name}");
     let capture = regex!(r".*?-corretto(-devel|-jdk)?[\-_]([\w\d._]+(-\d)?)-?(alpine-linux|linux|macosx|windows)?[._\-](amd64|arm64|armv7|aarch64|x64|i386|x86|x86_64)(-(jdk|jre|musl-headless))?\.(.*)")
     .captures(name)
-    .ok_or_else(|| eyre::eyre!("regular expression did not match for {}", name))?;
+    .ok_or_else(|| jdx_err::err!("regular expression did not match for {}", name))?;
 
     let arch = capture.get(5).unwrap().as_str().to_string();
     let ext = capture.get(8).unwrap().as_str().to_string();

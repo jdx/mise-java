@@ -1,6 +1,8 @@
+use std::process::ExitCode;
+
 use cli::Cli;
-use color_eyre::{Section, SectionExt};
 use itertools::Itertools;
+use jdx_err::{PanicHook, Renderer};
 
 use crate::cli::version::VERSION;
 
@@ -13,24 +15,19 @@ mod github;
 mod http;
 mod jvm;
 
-fn main() -> eyre::Result<()> {
+fn main() -> ExitCode {
+    PanicHook::new()
+        .app("roast", VERSION.to_string())
+        .issues_url("https://github.com/jdx/mise-java/issues")
+        .install();
+
     env_logger::builder()
         .format_target(false)
         .format_timestamp_millis()
         .init();
 
     let args = std::env::args().collect_vec();
-    match Cli::run(&args).with_section(|| VERSION.to_string().header("Version:")) {
-        Ok(()) => Ok(()),
-        Err(err) => handle_err(err),
-    }
-}
-
-fn handle_err(err: eyre::Report) -> eyre::Result<()> {
-    if let Some(err) = err.downcast_ref::<std::io::Error>()
-        && err.kind() == std::io::ErrorKind::BrokenPipe
-    {
-        return Ok(());
-    }
-    Err(err)
+    Renderer::new()
+        .footer(format!("Version: {}", *VERSION))
+        .handle_exit(Cli::run(&args))
 }

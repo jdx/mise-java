@@ -5,7 +5,7 @@ use crate::{
     http::HTTP,
     jvm::JvmData,
 };
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, warn};
 use rayon::iter::IntoParallelIterator;
 use rayon::iter::ParallelIterator;
@@ -31,7 +31,7 @@ impl Vendor for Liberica {
         "liberica".to_string()
     }
 
-    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> eyre::Result<()> {
+    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> jdx_err::Result<()> {
         let releases = github::list_releases("bell-sw/Liberica")?;
         let data = releases
             .into_par_iter()
@@ -141,7 +141,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
         r"^bellsoft-(jre|jdk)(.+)-(?:ea-)?(linux|windows|macos|solaris)-(amd64|i386|i586|aarch64|arm64|ppc64le|arm32-vfp-hflt|x64|sparcv9|riscv64)-?(fx|lite|full|musl|musl-lite|crac|musl-crac|leyden|musl-leyden|lite-leyden|musl-lite-leyden)?\.(apk|deb|rpm|msi|dmg|pkg|tar\.gz|zip)$"
     )
     .captures(name)
-    .ok_or_else(|| eyre::eyre!("regular expression did not match name: {name}"))?;
+    .ok_or_else(|| jdx_err::err!("regular expression did not match name: {name}"))?;
 
     let image_type = capture.get(1).map_or("jdk", |m| m.as_str()).to_string();
     let version = capture.get(2).unwrap().as_str().to_string();

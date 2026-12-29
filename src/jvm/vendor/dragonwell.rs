@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, warn};
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
 use xx::regex;
@@ -31,7 +31,7 @@ impl Vendor for Dragonwell {
         "dragonwell".to_string()
     }
 
-    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> eyre::Result<()> {
+    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> jdx_err::Result<()> {
         for version in &["8", "11", "17", "21", "25"] {
             debug!("[dragonwell] fetching releases for version: {version}");
             let repo = format!("dragonwell-project/dragonwell{version}");
@@ -168,7 +168,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
     } else if name.starts_with("Alibaba_Dragonwell") {
       let caps = regex!(r"^Alibaba_Dragonwell_([0-9\+.]{1,}[^_-]*)(?:_alpine)?[_-](?:(GA|Experimental|GA_Experimental|FP1)_)?(Linux|linux|Windows|windows)_(aarch64|x64)\.(.*)$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression failed for name: {name}"))?;
+        .ok_or_else(|| jdx_err::err!("regular expression failed for name: {name}"))?;
       Ok(FileNameMeta {
         java_version: caps.get(1).unwrap().as_str().to_string(),
         version: caps.get(1).unwrap().as_str().to_string(),
@@ -180,7 +180,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
     } else {
         let caps = regex!(r"^OpenJDK(?:[0-9\+].{1,})_(x64|aarch64)_(linux|windows)_dragonwell_dragonwell-([0-9.]+)(?:_jdk)?[-_]([0-9._]+)-?(ga|.*)\.(tar\.gz|zip)$")
             .captures(name)
-            .ok_or_else(|| eyre::eyre!("regular expression failed for name: {name}"))?;
+            .ok_or_else(|| jdx_err::err!("regular expression failed for name: {name}"))?;
         Ok(FileNameMeta {
             arch: caps.get(1).unwrap().as_str().to_string(),
             os: caps.get(2).unwrap().as_str().to_string(),

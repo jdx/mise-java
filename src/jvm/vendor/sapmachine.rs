@@ -5,7 +5,7 @@ use crate::{
     http::HTTP,
     jvm::JvmData,
 };
-use eyre::Result;
+use jdx_err::Result;
 use log::{debug, warn};
 use rayon::iter::IntoParallelIterator;
 use rayon::iter::ParallelIterator;
@@ -31,7 +31,7 @@ impl Vendor for SAPMachine {
         "sapmachine".to_string()
     }
 
-    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> eyre::Result<()> {
+    fn fetch_data(&self, jvm_data: &mut HashSet<JvmData>) -> jdx_err::Result<()> {
         let releases = github::list_releases("SAP/SapMachine")?;
         let data: Vec<JvmData> = releases
             .into_par_iter()
@@ -155,7 +155,7 @@ fn meta_from_name(name: &str) -> Result<FileNameMeta> {
 fn meta_from_name_other(name: &str) -> Result<FileNameMeta> {
     let capture = regex!(r"^sapmachine-(jdk|jre)-([0-9].+)_(aix|linux|macos|osx|windows)-(x64|aarch64|ppc64le|ppc64|x64)-?(.*)_bin\.(.+)$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression did not match for {}", name))?;
+        .ok_or_else(|| jdx_err::err!("regular expression did not match for {}", name))?;
 
     let image_type = capture.get(1).unwrap().as_str().to_string();
     let version = capture.get(2).unwrap().as_str().to_string();
@@ -177,7 +177,7 @@ fn meta_from_name_other(name: &str) -> Result<FileNameMeta> {
 fn meta_from_name_rpm(name: &str) -> Result<FileNameMeta> {
     let capture = regex!(r"^sapmachine-(jdk|jre)-([0-9].+)\.(aarch64|ppc64le|x86_64)\.rpm$")
         .captures(name)
-        .ok_or_else(|| eyre::eyre!("regular expression did not match for {}", name))?;
+        .ok_or_else(|| jdx_err::err!("regular expression did not match for {}", name))?;
 
     let image_type = capture.get(1).unwrap().as_str().to_string();
     let version = capture.get(2).unwrap().as_str().to_string();
